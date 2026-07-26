@@ -41,6 +41,25 @@ function M.check()
     end
   end
 
+  -- English-only models are named ggml-*.en.bin (or ggml-*.en-q5_1.bin
+  -- when quantized); they can neither understand other languages nor
+  -- translate.
+  local english_only = config.opts.model:match("%.en[%.%-]") ~= nil
+  if not config.opts.transcribe_cmd and english_only then
+    if config.opts.language ~= "en" then
+      vim.health.warn(
+        ('language "%s" needs a multilingual model, but the model is English-only'):format(config.opts.language),
+        "Point opts.model at a model without .en in the name, e.g. ggml-small.bin."
+      )
+    end
+    if config.opts.translate then
+      vim.health.warn(
+        "translate = true needs a multilingual model, but the model is English-only",
+        "Point opts.model at a model without .en in the name, e.g. ggml-small.bin."
+      )
+    end
+  end
+
   if config.opts.register == "+" then
     if vim.fn.has("clipboard") == 1 then
       vim.health.ok("clipboard support available")

@@ -100,6 +100,9 @@ require("quillm").setup({
   -- whisper model; auto-downloaded here on first use
   model = vim.fn.stdpath("data") .. "/quillm/ggml-base.en.bin",
 
+  language = "en",        -- spoken language ("nl", "de", …) or "auto"; non-English needs a multilingual model
+  translate = false,      -- translate the transcription to English (whisper's only target)
+
   record_cmd = nil,       -- function(wav) -> argv, overrides recorder auto-detection
   transcribe_cmd = nil,   -- function(wav) -> argv, replaces whisper-cli entirely
   notify = true,          -- progress notifications via vim.notify
@@ -109,13 +112,25 @@ require("quillm").setup({
 ### Recipes
 
 **Another language.** The default `base.en` model is English-only. Grab a
-multilingual model from
-[huggingface.co/ggerganov/whisper.cpp](https://huggingface.co/ggerganov/whisper.cpp)
-and point at it:
+multilingual model (no `.en` in the name) from
+[huggingface.co/ggerganov/whisper.cpp](https://huggingface.co/ggerganov/whisper.cpp),
+point at it, and set the language:
 
 ```lua
 opts = {
-  model = vim.fn.stdpath("data") .. "/quillm/ggml-base.bin",
+  model = vim.fn.stdpath("data") .. "/quillm/ggml-small.bin",
+  language = "nl",   -- or "auto" to detect per recording
+}
+```
+
+**Speak Dutch, get English.** Whisper translates any language to English
+locally — add `translate`:
+
+```lua
+opts = {
+  model = vim.fn.stdpath("data") .. "/quillm/ggml-small.bin",
+  language = "nl",
+  translate = true,
 }
 ```
 

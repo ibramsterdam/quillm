@@ -2,6 +2,8 @@
 ---@field keymap string|false Toggle-recording mapping; false to define your own.
 ---@field register string Register to write the transcription to ("+" = system clipboard).
 ---@field model string Path to a whisper.cpp ggml model.
+---@field language string Spoken language as an ISO 639-1 code, or "auto".
+---@field translate boolean Translate the transcription to English.
 ---@field record_cmd? fun(wav: string): string[] Overrides recorder auto-detection.
 ---@field transcribe_cmd? fun(wav: string): string[] Overrides the whisper-cli default.
 ---@field notify boolean Progress notifications via vim.notify.
@@ -21,6 +23,13 @@ M.defaults = {
   -- Path to a whisper.cpp ggml model. The default is auto-downloaded on
   -- first use if missing.
   model = M.default_model,
+  -- Spoken language as an ISO 639-1 code ("nl", "de", …), or "auto" to
+  -- detect per recording. Anything but "en" needs a multilingual model
+  -- (one without ".en" in the name).
+  language = "en",
+  -- Translate the transcription to English. Whisper's only translation
+  -- target is English; also needs a multilingual model.
+  translate = false,
   -- function(wav_path) -> argv table. Overrides recorder auto-detection.
   record_cmd = nil,
   -- function(wav_path) -> argv table printing the transcript on stdout.

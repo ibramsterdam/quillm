@@ -27,7 +27,11 @@ function M.cmd(wav)
   if not bin then
     return nil
   end
-  return { bin, "-m", config.opts.model, "-f", wav, "-nt", "-np" }
+  local cmd = { bin, "-m", config.opts.model, "-f", wav, "-nt", "-np", "-l", config.opts.language }
+  if config.opts.translate then
+    table.insert(cmd, "-tr")
+  end
+  return cmd
 end
 
 -- Callbacks waiting on the in-flight model download; nil when idle. Keeps a

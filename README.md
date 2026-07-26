@@ -29,7 +29,7 @@ your machine**, and puts the text on your clipboard.
 - 🎙️ **One key** — `<leader>q` to start, `<leader>q` to finish
 - 🔒 **Private** — no API keys, no cloud, nothing leaves your machine
 - ⚡ **Fast** — Metal on Apple Silicon, a second or two on any modern CPU
-- 🪶 **Tiny** — one Lua module, zero plugin dependencies
+- 🪶 **Tiny** — a few hundred lines of Lua, zero plugin dependencies
 
 ## Quick start
 

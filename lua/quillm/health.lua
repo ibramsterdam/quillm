@@ -2,10 +2,15 @@ local M = {}
 
 function M.check()
   local quillm = require("quillm")
+  local config = require("quillm.config")
   vim.health.start("quillm")
 
-  local rec = quillm.record_cmd("/dev/null")
-  if rec then
+  -- pcall: a broken user opts.record_cmd/transcribe_cmd should show up as a
+  -- health error, not crash the whole report.
+  local rec_ok, rec = pcall(quillm.record_cmd, "/dev/null")
+  if not rec_ok then
+    vim.health.error("opts.record_cmd raised an error: " .. tostring(rec))
+  elseif rec then
     vim.health.ok(("recorder found: %s"):format(rec[1]))
   else
     vim.health.error(
@@ -14,27 +19,29 @@ function M.check()
     )
   end
 
-  local trans = quillm.transcribe_cmd("/dev/null")
-  if trans then
+  local trans_ok, trans = pcall(quillm.transcribe_cmd, "/dev/null")
+  if not trans_ok then
+    vim.health.error("opts.transcribe_cmd raised an error: " .. tostring(trans))
+  elseif trans then
     vim.health.ok(("transcriber found: %s"):format(trans[1]))
   else
     vim.health.error("whisper-cli not found", "Run :Quillm install, or set opts.transcribe_cmd.")
   end
 
-  if not quillm.opts.transcribe_cmd then
-    if vim.fn.filereadable(quillm.opts.model) == 1 then
-      vim.health.ok("whisper model found: " .. quillm.opts.model)
-    elseif quillm.opts.model == vim.fn.stdpath("data") .. "/quillm/ggml-base.en.bin" then
+  if not config.opts.transcribe_cmd then
+    if vim.fn.filereadable(config.opts.model) == 1 then
+      vim.health.ok("whisper model found: " .. config.opts.model)
+    elseif config.opts.model == config.default_model then
       vim.health.warn("whisper model not downloaded yet", "It downloads automatically on first use (148 MB).")
     else
       vim.health.error(
-        "whisper model not found: " .. quillm.opts.model,
+        "whisper model not found: " .. config.opts.model,
         "Download one with whisper.cpp's models/download-ggml-model.sh and point opts.model at it."
       )
     end
   end
 
-  if quillm.opts.register == "+" then
+  if config.opts.register == "+" then
     if vim.fn.has("clipboard") == 1 then
       vim.health.ok("clipboard support available")
     else

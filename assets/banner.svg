@@ -1,0 +1,111 @@
+<svg width="920" height="340" viewBox="0 0 920 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgg" x1="0" y1="0" x2="920" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#16161e"/>
+      <stop offset="1" stop-color="#1e2030"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7aa2f7"/>
+      <stop offset="1" stop-color="#bb9af7"/>
+    </linearGradient>
+    <linearGradient id="feather" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#7aa2f7"/>
+      <stop offset="1" stop-color="#bb9af7"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="920" height="340" rx="18" fill="url(#bgg)"/>
+
+  <!-- wordmark -->
+  <text x="460" y="72" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="46" fill="url(#accent)">quillm</text>
+  <text x="460" y="100" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#565f89">a quill for your LLM &#8212; speak &#183; transcribe &#183; paste</text>
+
+  <!-- desk -->
+  <line x1="92" y1="272" x2="350" y2="272" stroke="#2f334d" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- person -->
+  <circle cx="152" cy="186" r="15" fill="#545c7e"/>
+  <path d="M 136 272 C 136 232 142 206 154 202 C 166 206 172 232 172 272 Z" fill="#545c7e"/>
+  <path d="M 162 218 C 178 228 190 240 204 250" stroke="#545c7e" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- laptop -->
+  <path d="M 212 267 L 220 218 L 274 218 L 266 267 Z" fill="#24283b" stroke="#3b4261" stroke-width="2"/>
+  <line x1="232" y1="234" x2="258" y2="234" stroke="#7aa2f7" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+  <line x1="229" y1="245" x2="250" y2="245" stroke="#7aa2f7" stroke-width="3" stroke-linecap="round" opacity="0.25"/>
+  <rect x="204" y="267" width="76" height="6" rx="3" fill="#3b4261"/>
+
+  <!-- microphone -->
+  <line x1="320" y1="272" x2="320" y2="252" stroke="#3b4261" stroke-width="3"/>
+  <ellipse cx="320" cy="272" rx="10" ry="2.5" fill="#3b4261"/>
+  <rect x="312" y="228" width="16" height="26" rx="8" fill="#414868" stroke="#7aa2f7" stroke-width="1.5"/>
+
+  <!-- speech arcs -->
+  <path d="M 180 176 a 11 11 0 0 1 0 22" stroke="url(#accent)" stroke-width="2.5" stroke-linecap="round" opacity="0.9">
+    <animate attributeName="opacity" values="0.9;0.4;0.9" dur="1.6s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 189 170 a 17 17 0 0 1 0 34" stroke="url(#accent)" stroke-width="2.5" stroke-linecap="round" opacity="0.6">
+    <animate attributeName="opacity" values="0.6;0.25;0.6" dur="1.6s" begin="0.25s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 198 164 a 23 23 0 0 1 0 46" stroke="url(#accent)" stroke-width="2.5" stroke-linecap="round" opacity="0.35">
+    <animate attributeName="opacity" values="0.35;0.12;0.35" dur="1.6s" begin="0.5s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- waveform -->
+  <g fill="url(#accent)">
+    <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/>
+    <rect x="356" y="191" width="5" height="10" rx="2.5"/>
+    <rect x="367" y="187" width="5" height="18" rx="2.5"/>
+    <rect x="378" y="190" width="5" height="12" rx="2.5"/>
+    <rect x="389" y="183" width="5" height="26" rx="2.5"/>
+    <rect x="400" y="188" width="5" height="16" rx="2.5"/>
+    <rect x="411" y="179" width="5" height="34" rx="2.5"/>
+    <rect x="422" y="186" width="5" height="20" rx="2.5"/>
+    <rect x="433" y="182" width="5" height="28" rx="2.5"/>
+    <rect x="444" y="189" width="5" height="14" rx="2.5"/>
+    <rect x="455" y="185" width="5" height="22" rx="2.5"/>
+    <rect x="466" y="190" width="5" height="12" rx="2.5"/>
+    <rect x="477" y="192" width="5" height="8" rx="2.5"/>
+  </g>
+
+  <!-- flow into the page -->
+  <path d="M 492 196 C 524 192 552 196 596 200" stroke="#bb9af7" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8">
+    <animate attributeName="stroke-dashoffset" values="0;-18" dur="1s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- terminal card -->
+  <rect x="600" y="118" width="252" height="154" rx="12" fill="#1f2335" stroke="#3b4261" stroke-width="1.5"/>
+  <circle cx="622" cy="140" r="4.5" fill="#f7768e"/>
+  <circle cx="638" cy="140" r="4.5" fill="#e0af68"/>
+  <circle cx="654" cy="140" r="4.5" fill="#9ece6a"/>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#9aa5ce">
+    <text x="618" y="172" textLength="104" lengthAdjust="spacingAndGlyphs"><tspan fill="#7dcfff">&gt;</tspan> Hey Claude,</text>
+    <text x="618" y="192" textLength="96" lengthAdjust="spacingAndGlyphs">refactor the</text>
+    <text x="618" y="212" textLength="208" lengthAdjust="spacingAndGlyphs">payment flow and add specs</text>
+  </g>
+  <rect x="830" y="201" width="7" height="13" fill="#7aa2f7">
+    <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- magic quill -->
+  <path d="M 828 198 C 838 166 854 132 882 106 C 864 96 842 110 832 136 C 822 160 820 178 828 198 Z" fill="url(#feather)" stroke="#bb9af7" stroke-opacity="0.5"/>
+  <path d="M 854 138 C 846 142 840 148 836 156" stroke="#1e2030" stroke-width="2.5" fill="none"/>
+  <path d="M 844 158 C 838 162 834 168 832 174" stroke="#1e2030" stroke-width="2.5" fill="none"/>
+  <path d="M 828 198 C 840 162 858 128 880 108" stroke="#e0af68" stroke-width="1.6" opacity="0.9"/>
+
+  <!-- sparkles -->
+  <path d="M 894 88 L 896 93 L 901 95 L 896 97 L 894 102 L 892 97 L 887 95 L 892 93 Z" fill="#e0af68">
+    <animate attributeName="opacity" values="0.2;1;0.2" dur="1.8s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 898 140 L 899.4 143.6 L 903 145 L 899.4 146.4 L 898 150 L 896.6 146.4 L 893 145 L 896.6 143.6 Z" fill="#bb9af7">
+    <animate attributeName="opacity" values="1;0.2;1" dur="2.4s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 850 84 L 851.1 86.9 L 854 88 L 851.1 89.1 L 850 92 L 848.9 89.1 L 846 88 L 848.9 86.9 Z" fill="#7aa2f7">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" begin="0.6s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 736 122 L 737.1 124.9 L 740 126 L 737.1 127.1 L 736 130 L 734.9 127.1 L 732 126 L 734.9 124.9 Z" fill="#e0af68">
+    <animate attributeName="opacity" values="0.8;0.2;0.8" dur="2.2s" begin="0.3s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- caption -->
+  <text x="460" y="320" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#565f89" opacity="0.8">your voice &#8594; whisper.cpp &#8594; clipboard &#8594; your LLM</text>
+</svg>
